@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://p5p2h6ogviwe"]
 
+[ext_resource type="Script" uid="uid://huaqovtcg2w1" path="res://scenes/title_screen.gd" id="1_fgkus"]
+
 [node name="TitleScreen" type="Control" unique_id=640881728]
 layout_mode = 3
 anchors_preset = 0
+script = ExtResource("1_fgkus")
 
 [node name="Button" type="Button" parent="." unique_id=1499136880]
 layout_mode = 0
@@ -11,3 +14,5 @@ offset_top = 417.0
 offset_right = 716.0
 offset_bottom = 491.0
 text = "Play"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

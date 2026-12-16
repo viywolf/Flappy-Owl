@@ -1,3 +1,22 @@
 [gd_scene format=3 uid="uid://cs101df1l8u57"]
 
+[ext_resource type="Script" uid="uid://b5metn3adddnp" path="res://scenes/obstacle_spawner.gd" id="1_s3esy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q7yvd"]
+radius = 44.011364
+
 [node name="MainGame" type="Node2D" unique_id=232060384]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1279106522]
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=773904840]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=65614660]
+shape = SubResource("CircleShape2D_q7yvd")
+
+[node name="ObstacleSpawner" type="Timer" parent="." unique_id=2051106047]
+wait_time = 2.0
+autostart = true
+script = ExtResource("1_s3esy")
+
+[connection signal="timeout" from="ObstacleSpawner" to="ObstacleSpawner" method="_on_timeout"]
