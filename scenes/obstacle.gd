@@ -1,6 +1,7 @@
 extends Node2D
 
 signal scored
+signal hit
 
 const SPEED: float = 150
 
@@ -17,3 +18,13 @@ func _physics_process(delta: float) -> void:
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		scored.emit()
+
+
+func _on_obs_2_body_entered(body: Node2D) -> void:
+	if body.name == "Player":
+		hit.emit()
+
+
+func _on_obs_1_body_entered(body: Node2D) -> void:
+	if body.name == "Player":
+		hit.emit()

@@ -14,23 +14,23 @@ size = Vector2(20, 239)
 [node name="Obstacles" type="Node2D" unique_id=581019813]
 script = ExtResource("1_7ukg5")
 
-[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1704691387]
+[node name="Obs1" type="Area2D" parent="." unique_id=639091714]
 position = Vector2(1195, -262)
 
-[node name="Sprite2D2" type="Sprite2D" parent="StaticBody2D2" unique_id=2074662121]
+[node name="Sprite2D2" type="Sprite2D" parent="Obs1" unique_id=2074662121]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=804324909]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obs1" unique_id=804324909]
 position = Vector2(29.5, 2.5)
 shape = SubResource("RectangleShape2D_7ukg5")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2043537887]
+[node name="Obs2" type="Area2D" parent="." unique_id=1285587695]
 position = Vector2(1195, -262)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=8047863]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obs2" unique_id=8047863]
 position = Vector2(29, 920)
 shape = SubResource("RectangleShape2D_3xr6u")
 
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1729106754]
+[node name="Sprite2D" type="Sprite2D" parent="Obs2" unique_id=1729106754]
 position = Vector2(0, 538)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=34942704]
@@ -39,4 +39,6 @@ position = Vector2(0, 538)
 position = Vector2(1272, 164)
 shape = SubResource("RectangleShape2D_drdry")
 
+[connection signal="body_entered" from="Obs1" to="." method="_on_obs_1_body_entered"]
+[connection signal="body_entered" from="Obs2" to="." method="_on_obs_2_body_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
