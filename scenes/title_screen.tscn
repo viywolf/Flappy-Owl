@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://p5p2h6ogviwe"]
+
+[node name="TitleScreen" type="Control" unique_id=640881728]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Button" type="Button" parent="." unique_id=1499136880]
+layout_mode = 0
+offset_left = 489.0
+offset_top = 417.0
+offset_right = 716.0
+offset_bottom = 491.0
+text = "Play"
