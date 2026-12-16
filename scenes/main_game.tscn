@@ -3,11 +3,33 @@
 [ext_resource type="Script" uid="uid://djkeg0m8y8ito" path="res://scenes/main_game.gd" id="1_s3esy"]
 [ext_resource type="Script" uid="uid://bke4p30ki0yf1" path="res://scenes/player.gd" id="2_72e8q"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_72e8q"]
+size = Vector2(1181, 20)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_q7yvd"]
 radius = 27.073973
 
 [node name="MainGame" type="Node2D" unique_id=232060384]
 script = ExtResource("1_s3esy")
+
+[node name="Roof" type="StaticBody2D" parent="." unique_id=941641619]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Roof" unique_id=91863055]
+position = Vector2(580.5, -58)
+shape = SubResource("RectangleShape2D_72e8q")
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1857241020]
+position = Vector2(0, 742)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1114760617]
+position = Vector2(580.5, -58)
+shape = SubResource("RectangleShape2D_72e8q")
+
+[node name="ObstacleSpawner" type="Timer" parent="." unique_id=2051106047]
+wait_time = 2.0
+autostart = true
+
+[node name="Obstacles" type="Node2D" parent="." unique_id=1843499533]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1279106522]
 position = Vector2(243, 332)
@@ -17,10 +39,6 @@ script = ExtResource("2_72e8q")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=65614660]
 shape = SubResource("CircleShape2D_q7yvd")
-
-[node name="ObstacleSpawner" type="Timer" parent="." unique_id=2051106047]
-wait_time = 2.0
-autostart = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=640644090]
 
@@ -32,4 +50,33 @@ offset_bottom = 44.0
 theme_override_font_sizes/font_size = 40
 text = "Score: 0"
 
+[node name="GameOverScreen" type="Control" parent="CanvasLayer" unique_id=1060044839]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/GameOverScreen" unique_id=973489772]
+layout_mode = 0
+offset_left = 431.0
+offset_top = 268.0
+offset_right = 748.0
+offset_bottom = 407.0
+
+[node name="FinalScoreLabel" type="Label" parent="CanvasLayer/GameOverScreen/VBoxContainer" unique_id=1565488559]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Final Score: 0"
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="CanvasLayer/GameOverScreen/VBoxContainer" unique_id=396919243]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="PlayAgainButton" type="Button" parent="CanvasLayer/GameOverScreen/VBoxContainer" unique_id=1417841546]
+layout_mode = 2
+text = "Play Again"
+
 [connection signal="timeout" from="ObstacleSpawner" to="." method="_on_obstacle_spawner_timeout"]
+[connection signal="pressed" from="CanvasLayer/GameOverScreen/VBoxContainer/PlayAgainButton" to="." method="_on_play_again_button_pressed"]

@@ -3,7 +3,7 @@ extends Node2D
 signal scored
 signal hit
 
-const SPEED: float = 150
+var speed: float = 150
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -12,7 +12,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	self.global_position.x -= SPEED * delta
+	self.global_position.x -= speed * delta
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
