@@ -78,5 +78,7 @@ layout_mode = 2
 layout_mode = 2
 text = "Play Again"
 
+[node name="Gifts" type="Node2D" parent="." unique_id=613949075]
+
 [connection signal="timeout" from="ObstacleSpawner" to="." method="_on_obstacle_spawner_timeout"]
 [connection signal="pressed" from="CanvasLayer/GameOverScreen/VBoxContainer/PlayAgainButton" to="." method="_on_play_again_button_pressed"]
