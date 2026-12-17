@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://u1i3yo46w05u"]
 
 [ext_resource type="Script" uid="uid://dec31owgyeyj0" path="res://scenes/obstacle.gd" id="1_7ukg5"]
+[ext_resource type="Texture2D" uid="uid://8cf7b1liu8ls" path="res://assets/Snow_pipes_for_flappy_owl-1.png" id="2_cjuko"]
+[ext_resource type="Texture2D" uid="uid://dybfdr5ggqhgg" path="res://assets/Snow_pipes_for_flappy_owl-2.png" id="3_sh7k1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7ukg5"]
 size = Vector2(79, 659)
@@ -18,6 +20,8 @@ script = ExtResource("1_7ukg5")
 position = Vector2(1195, -262)
 
 [node name="Sprite2D2" type="Sprite2D" parent="Obs1" unique_id=2074662121]
+position = Vector2(30, 86)
+texture = ExtResource("2_cjuko")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Obs1" unique_id=804324909]
 position = Vector2(29.5, 2.5)
@@ -31,7 +35,8 @@ position = Vector2(29, 920)
 shape = SubResource("RectangleShape2D_3xr6u")
 
 [node name="Sprite2D" type="Sprite2D" parent="Obs2" unique_id=1729106754]
-position = Vector2(0, 538)
+position = Vector2(31, 749)
+texture = ExtResource("3_sh7k1")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=34942704]
 

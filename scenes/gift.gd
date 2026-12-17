@@ -17,6 +17,7 @@ func _physics_process(delta: float) -> void:
 	self.global_position.y += speed_y * delta
 	if self.global_position.y > 1500:
 		queue_free()
+	self.rotation += delta
 
 
 

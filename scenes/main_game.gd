@@ -51,6 +51,7 @@ func die() -> void:
 		obstacle.speed = 0
 	final_score_label.text = "Final Score: " + str(score)
 	game_over_screen.show()
+	$Player.enabled = false
 	
 
 func spawn_gift() -> void:
