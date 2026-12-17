@@ -17,3 +17,4 @@ mono_crash.*.json
 /addons
 icon.svg.import
 *.import
+/export
