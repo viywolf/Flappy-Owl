@@ -22,7 +22,7 @@ func _process(_delta: float) -> void:
 		is_spawning_gifts = true
 		obs_spawned = 0
 		
-	if gifts_spawned >= 10:
+	if gifts_spawned >= 8:
 		is_spawning_obs = true
 		is_spawning_gifts = false
 		gifts_spawned = 0

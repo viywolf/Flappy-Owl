@@ -2,6 +2,8 @@ extends Node2D
 
 signal gift_picked_up
 
+const ROTATION_SPEED = 500
+
 var speed_x: float
 var speed_y: float
 
@@ -10,6 +12,7 @@ func _ready() -> void:
 	speed_x = randf_range(100, 300)
 	speed_y = randf_range(10, 100)
 	self.global_position.x = randf_range(500, 1000)
+	self.global_position.x += 500
 
 
 func _physics_process(delta: float) -> void:
@@ -17,7 +20,7 @@ func _physics_process(delta: float) -> void:
 	self.global_position.y += speed_y * delta
 	if self.global_position.y > 1500:
 		queue_free()
-	self.rotation += delta
+	self.rotation += ROTATION_SPEED * delta / speed_x
 
 
 

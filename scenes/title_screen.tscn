@@ -1,11 +1,50 @@
 [gd_scene format=3 uid="uid://p5p2h6ogviwe"]
 
 [ext_resource type="Script" uid="uid://huaqovtcg2w1" path="res://scenes/title_screen.gd" id="1_fgkus"]
+[ext_resource type="Texture2D" uid="uid://dbjd8lcjlki6o" path="res://assets/Background-1.png" id="2_e54dn"]
+[ext_resource type="Texture2D" uid="uid://bif18juaxlr0y" path="res://assets/SnowyOwl_-1.png" id="2_sa3yf"]
+[ext_resource type="Texture2D" uid="uid://d30lwsojrhy6p" path="res://assets/Background-2.png" id="3_3yumr"]
+[ext_resource type="Texture2D" uid="uid://duqfsxihvsmka" path="res://assets/Background-3.png" id="4_cs5ya"]
+[ext_resource type="Texture2D" uid="uid://dsgmj3w0jj2u5" path="res://assets/Background-4.png" id="5_mykxm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_70vka"]
+bg_color = Color(0.73739004, 0.83310896, 0.90613925, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2l77h"]
+bg_color = Color(0.47080755, 0.6359982, 0.7626042, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
 
 [node name="TitleScreen" type="Control" unique_id=640881728]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_fgkus")
+
+[node name="Background1" type="Sprite2D" parent="." unique_id=1195855588]
+position = Vector2(572, 321)
+texture = ExtResource("2_e54dn")
+
+[node name="Background2" type="Sprite2D" parent="." unique_id=1173423990]
+position = Vector2(572, 317)
+texture = ExtResource("3_3yumr")
+
+[node name="Background3" type="Sprite2D" parent="." unique_id=85853770]
+position = Vector2(627, 323)
+texture = ExtResource("4_cs5ya")
+
+[node name="Background4" type="Sprite2D" parent="." unique_id=503733650]
+position = Vector2(477, 324)
+texture = ExtResource("5_mykxm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=489472370]
+position = Vector2(142, 533)
+texture = ExtResource("2_sa3yf")
 
 [node name="Button" type="Button" parent="." unique_id=1499136880]
 layout_mode = 0
@@ -13,6 +52,24 @@ offset_left = 489.0
 offset_top = 417.0
 offset_right = 716.0
 offset_bottom = 491.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_70vka")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2l77h")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2l77h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_2l77h")
+theme_override_styles/focus = SubResource("StyleBoxFlat_2l77h")
 text = "Play"
+
+[node name="Label" type="Label" parent="." unique_id=254777261]
+layout_mode = 0
+offset_left = 184.0
+offset_top = 138.0
+offset_right = 981.0
+offset_bottom = 343.0
+theme_override_colors/font_outline_color = Color(0.06688221, 0.17969486, 0.3465325, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 150
+text = "Flappy Owl"
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
